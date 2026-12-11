@@ -94,10 +94,19 @@ const Admin: FC = () => {
         await removeConfig()
       }
 
+      // App settings ignore empty strings and keep the previous value, so a
+      // field cleared in the form would never be saved. Send null instead.
+      const settingsToSave = Object.fromEntries(
+        Object.entries(settingsState).map(([key, value]) => [
+          key,
+          typeof value === 'string' && value.trim() === '' ? null : value,
+        ])
+      )
+
       await saveSettings({
         variables: {
           version: process.env.VTEX_APP_VERSION,
-          settings: JSON.stringify(settingsState),
+          settings: JSON.stringify(settingsToSave),
         },
       }).then(() => {
         showToast({
@@ -127,7 +136,7 @@ const Admin: FC = () => {
       ...settingsState,
       CustomNsu: data.getAppSettings.customNsu,
       EnableTax: data.getAppSettings.enableTax,
-      EnableTransactionPosting: data.getAppSettings.enableTrasactionPosting,
+      EnableTransactionPosting: data.getAppSettings.enableTransactionPosting,
       IsLive: data.getAppSettings.isLive,
       MerchantId: data.getAppSettings.merchantId,
       MerchantKey: data.getAppSettings.merchantKey,
