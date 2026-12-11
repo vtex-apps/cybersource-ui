@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Fixed
+- Clearing a text field (e.g. Reference Suffix) in the admin now saves it as empty instead of keeping the previous value
+- Enable transaction posting is now loaded correctly into the admin form (typo in the field name)
+
 ## [0.8.0] - 2023-07-07
 
 ### Added
